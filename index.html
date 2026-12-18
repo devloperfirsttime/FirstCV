@@ -1499,12 +1499,32 @@
 
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
   @media print {
-    body { background: #fff; }
-    header, .editor-shell, .template-bar, .toast, .cv-photo-free.is-empty, .cv-photo-preset.is-empty, .cv-photo-resize { display: none !important; }
-    .layout { display: block; }
-    .preview-wrap { background: #fff; border: none; padding: 0; }
-    .cv-paper { box-shadow: none; border: none; max-width: 100%; aspect-ratio: auto; min-height: auto; border-radius: 0; }
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .app { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    header, .editor-shell, .template-bar, .toast, .modal-backdrop, .cv-photo-free.is-empty, .cv-photo-preset.is-empty, .cv-photo-resize { display: none !important; }
+    .layout { display: block !important; }
+    .preview-wrap { background: #fff !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+    .cv-paper {
+      box-shadow: none !important;
+      border: none !important;
+      max-width: 100% !important;
+      width: 210mm !important;
+      min-height: 297mm !important;
+      aspect-ratio: auto !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cv-paper.tpl-classic, .cv-paper.tpl-minimal { padding: 14mm 16mm !important; }
+    .cv-paper.tpl-modern .cv-sidebar { padding: 14mm 8mm !important; }
+    .cv-paper.tpl-modern .cv-main { padding: 14mm 12mm !important; }
   }
 </style>
 </head>
