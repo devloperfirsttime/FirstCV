@@ -1544,6 +1544,230 @@
 .qr-tl { top: 16px; left: 16px; }
 .qr-br { bottom: 16px; right: 16px; }
 .qr-bl { bottom: 16px; left: 16px; }
+
+  /* First-visit Language Picker Modal */
+  .lang-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 1200;
+  }
+  .lang-backdrop.open { display: flex; }
+  .lang-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px 22px 24px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .lang-card .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+  .lang-card h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0f172a;
+    direction: ltr;
+  }
+  .lang-card p {
+    font-size: 0.86rem;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .lang-choices {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .lang-choice-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 16px 10px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.16s ease;
+  }
+  .lang-choice-btn:hover,
+  .lang-choice-btn:focus-visible {
+    border-color: #1d4ed8;
+    background: #eff6ff;
+    color: #1d4ed8;
+    transform: translateY(-1px);
+  }
+  .lang-choice-btn strong { font-size: 1.02rem; font-weight: 800; }
+  .lang-choice-btn span { font-size: 0.78rem; color: #64748b; font-weight: 700; }
+  .lang-choice-btn:hover span { color: #1d4ed8; }
+  @media print {
+    .lang-backdrop { display: none !important; }
+  }
+
+
+  /* Dark Mode Theme (UI only — keeps A4 CV paper white for accurate preview & print) */
+  html[data-theme="dark"] {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #0f172a;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+  }
+  html[data-theme="dark"] body {
+    background: var(--bg);
+    color: var(--text);
+  }
+  html[data-theme="dark"] .btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .btn:hover {
+    background: #334155;
+    border-color: #475569;
+  }
+  html[data-theme="dark"] .btn.primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+  }
+  html[data-theme="dark"] .btn.primary:hover { background: #1d4ed8; }
+  html[data-theme="dark"] .btn.soft {
+    background: rgba(59, 130, 246, 0.16);
+    border-color: rgba(96, 165, 250, 0.35);
+    color: #93c5fd;
+  }
+  html[data-theme="dark"] .btn.soft:hover { background: rgba(59, 130, 246, 0.25); }
+  html[data-theme="dark"] .btn.ghost-danger,
+  html[data-theme="dark"] .btn.danger {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(248, 113, 113, 0.38);
+    color: #fca5a5;
+  }
+  html[data-theme="dark"] .tab:hover {
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  html[data-theme="dark"] .tab.active {
+    background: #1e293b;
+    color: #60a5fa;
+  }
+  html[data-theme="dark"] .pane-head { border-bottom-color: #334155; }
+  html[data-theme="dark"] .field label,
+  html[data-theme="dark"] .entry-head,
+  html[data-theme="dark"] .photo-label-txt,
+  html[data-theme="dark"] .photo-preset-opts,
+  html[data-theme="dark"] .progress-txt { color: #e2e8f0; }
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] textarea,
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] #coverMsgText {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] input::placeholder,
+  html[data-theme="dark"] textarea::placeholder { color: #64748b; }
+  html[data-theme="dark"] .mode-btn,
+  html[data-theme="dark"] .frame-btn,
+  html[data-theme="dark"] .tpl-btn,
+  html[data-theme="dark"] .chip-fill,
+  html[data-theme="dark"] .design-card .color-group,
+  html[data-theme="dark"] .design-card .font-control {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+  html[data-theme="dark"] .mode-btn.active,
+  html[data-theme="dark"] .frame-btn.active,
+  html[data-theme="dark"] .tpl-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+  }
+  html[data-theme="dark"] .progress-box {
+    background: #162032;
+    border-top-color: #334155;
+  }
+  html[data-theme="dark"] .progress-track { background: #334155; }
+  html[data-theme="dark"] .preview-wrap {
+    background: #0b1220;
+    border-color: #334155;
+  }
+  html[data-theme="dark"] .preview-column {
+    background: #0b1220;
+  }
+  html[data-theme="dark"] .page-fit-badge {
+    background: rgba(22, 101, 52, 0.22);
+    border-color: rgba(74, 222, 128, 0.35);
+    color: #86efac;
+  }
+  html[data-theme="dark"] .page-fit-badge.is-over {
+    background: rgba(146, 64, 14, 0.25);
+    border-color: rgba(251, 191, 36, 0.38);
+    color: #fde68a;
+  }
+  html[data-theme="dark"] .modal-card,
+  html[data-theme="dark"] .lang-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .lang-card h2 { color: #f8fafc; }
+  html[data-theme="dark"] .lang-card p { color: #94a3b8; }
+  html[data-theme="dark"] .lang-choice-btn {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .lang-choice-btn span { color: #94a3b8; }
+  html[data-theme="dark"] .lang-choice-btn:hover,
+  html[data-theme="dark"] .lang-choice-btn:focus-visible {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.16);
+    color: #93c5fd;
+  }
+  html[data-theme="dark"] .modal-tab.active {
+    background: #1e293b;
+    color: #60a5fa;
+  }
+  html[data-theme="dark"] .photo-opts,
+  html[data-theme="dark"] .photo-mode-bar { border-top-color: #334155; }
+  html[data-theme="dark"] .color-picker-wrap { border-right-color: #334155; }
+  @media print {
+    html[data-theme="dark"],
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] .preview-wrap {
+      background: #fff !important;
+      color: #111827 !important;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1558,7 +1782,8 @@
     </div>
 
     <div class="header-actions">
-      <button type="button" class="btn" id="toggleLangBtn">اللغة: عربي / EN</button>
+      <button type="button" class="btn" id="toggleLangBtn">English</button>
+      <button type="button" class="btn" id="toggleThemeBtn">🌙 داكن</button>
       <button type="button" class="btn ghost-danger" id="clearAllBtn">CV جديد</button>
       <button type="button" class="btn soft" id="openCoverMsgBtn">رسالة تقديم</button>
       <button type="button" class="btn primary" id="printBtn">طباعة / حفظ PDF</button>
@@ -1855,6 +2080,25 @@
   </div>
 </div>
 
+
+<div class="lang-backdrop" id="langPickerModal" role="dialog" aria-modal="true" aria-labelledby="langPickerTitle" dir="ltr">
+  <div class="lang-card">
+    <div class="logo">1st</div>
+    <h2 id="langPickerTitle">FirstCV</h2>
+    <p>Choose your language / اختر اللغة</p>
+    <div class="lang-choices">
+      <button type="button" class="lang-choice-btn" data-pick-lang="ar" dir="rtl">
+        <strong>Arabic</strong>
+        <span>العربية</span>
+      </button>
+      <button type="button" class="lang-choice-btn" data-pick-lang="en" dir="ltr">
+        <strong>English</strong>
+        <span>الإنجليزية</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -2100,10 +2344,13 @@
       pane.classList.toggle('active', pane.dataset.pane === tabName);
     });
     const idx = TAB_ORDER.indexOf(tabName);
-    els.stepIndicator.textContent = `الخطوة ${idx + 1} من ${TAB_ORDER.length}`;
+    const _t = (typeof UI_TEXT !== 'undefined' && UI_TEXT[lang]) ? UI_TEXT[lang] : null;
+    els.stepIndicator.textContent = _t ? _t.stepFmt(idx + 1, TAB_ORDER.length) : `الخطوة ${idx + 1} من ${TAB_ORDER.length}`;
     els.prevStepBtn.disabled = idx === 0;
     els.prevStepBtn.style.opacity = idx === 0 ? '0.45' : '1';
-    els.nextStepBtn.textContent = idx === TAB_ORDER.length - 1 ? 'طباعة / حفظ PDF' : 'التالي';
+    els.nextStepBtn.textContent = _t
+      ? (idx === TAB_ORDER.length - 1 ? _t.printBtn : _t.nextStep)
+      : (idx === TAB_ORDER.length - 1 ? 'طباعة / حفظ PDF' : 'التالي');
   }
 
   function syncPhotoUI() {
@@ -2134,7 +2381,10 @@
     if (els.skills.value.trim()) score += 10;
 
     els.progressFill.style.width = `${score}%`;
-    els.progressTxt.textContent = score === 100 ? 'مكتمل 100% — جاهز للطباعة' : `مكتمل ${score}%`;
+    const _tc = (typeof UI_TEXT !== 'undefined' && UI_TEXT[lang]) ? UI_TEXT[lang] : null;
+    els.progressTxt.textContent = _tc
+      ? (score === 100 ? _tc.progFull : _tc.progFmt(score))
+      : (score === 100 ? 'مكتمل 100% — جاهز للطباعة' : `مكتمل ${score}%`);
   }
 
   function applySample(targetLang) {
@@ -2206,32 +2456,33 @@
   }
 
   function renderEditors() {
+    const _te = (typeof UI_TEXT !== 'undefined' && UI_TEXT[lang]) ? UI_TEXT[lang] : UI_TEXT.ar;
     // Experiences
     els.expEditor.innerHTML = experiences.length === 0
-      ? '<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">ماكو خبرات مضافة. اضغط "+ إضافة خبرة".</div>'
+      ? `<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">${_te.expEmpty}</div>`
       : experiences.map((x, i) => `
       <div class="entry-box">
         <div class="entry-head">
-          <span>خبرة / مشروع #${i + 1}</span>
-          <button type="button" class="btn danger" data-del-exp="${i}">حذف</button>
+          <span>${_te.expItem(i + 1)}</span>
+          <button type="button" class="btn danger" data-del-exp="${i}">${_te.delBtn}</button>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label>المسمى أو اسم المشروع</label>
-            <input type="text" data-exp="${i}" data-f="title" value="${esc(x.title)}" placeholder="مثلاً: متدرب تطوير ويب">
+            <label>${_te.expRoleLbl}</label>
+            <input type="text" data-exp="${i}" data-f="title" value="${esc(x.title)}" placeholder="${_te.expRolePh}">
           </div>
           <div class="field">
-            <label>الجهة / الشركة</label>
-            <input type="text" data-exp="${i}" data-f="company" value="${esc(x.company)}" placeholder="اسم الشركة أو مشروع شخصي">
+            <label>${_te.expCompLbl}</label>
+            <input type="text" data-exp="${i}" data-f="company" value="${esc(x.company)}" placeholder="${_te.expCompPh}">
           </div>
         </div>
         <div class="field">
-          <label>الفترة الزمنية</label>
-          <input type="text" data-exp="${i}" data-f="date" value="${esc(x.date)}" placeholder="مثلاً: 2024 - 2026">
+          <label>${_te.expDateLbl}</label>
+          <input type="text" data-exp="${i}" data-f="date" value="${esc(x.date)}" placeholder="${_te.expDatePh}">
         </div>
         <div class="field">
-          <label>أهم المهام والإنجازات</label>
-          <textarea data-exp="${i}" data-f="desc" placeholder="اكتب كل نقطة بسطر منفصل">${esc(x.desc)}</textarea>
+          <label>${_te.expDescLbl}</label>
+          <textarea data-exp="${i}" data-f="desc" placeholder="${_te.expDescPh}">${esc(x.desc)}</textarea>
         </div>
       </div>
     `).join('');
@@ -2254,25 +2505,25 @@
 
     // Education
     els.eduEditor.innerHTML = educations.length === 0
-      ? '<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">ماكو شهادات مضافة. اضغط "+ إضافة شهادة".</div>'
+      ? `<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">${_te.eduEmpty}</div>`
       : educations.map((x, i) => `
       <div class="entry-box">
         <div class="entry-head">
-          <span>شهادة #${i + 1}</span>
-          <button type="button" class="btn danger" data-del-edu="${i}">حذف</button>
+          <span>${_te.eduItem(i + 1)}</span>
+          <button type="button" class="btn danger" data-del-edu="${i}">${_te.delBtn}</button>
         </div>
         <div class="field">
-          <label>الدرجة العلمية / التخصص</label>
-          <input type="text" data-edu="${i}" data-f="degree" value="${esc(x.degree)}" placeholder="مثلاً: بكالوريوس علوم حاسوب">
+          <label>${_te.eduDegLbl}</label>
+          <input type="text" data-edu="${i}" data-f="degree" value="${esc(x.degree)}" placeholder="${_te.eduDegPh}">
         </div>
         <div class="grid-2">
           <div class="field">
-            <label>الجامعة / المعهد</label>
-            <input type="text" data-edu="${i}" data-f="school" value="${esc(x.school)}" placeholder="اسم الجامعة">
+            <label>${_te.eduSchoolLbl}</label>
+            <input type="text" data-edu="${i}" data-f="school" value="${esc(x.school)}" placeholder="${_te.eduSchoolPh}">
           </div>
           <div class="field">
-            <label>سنة التخرج أو الفترة</label>
-            <input type="text" data-edu="${i}" data-f="date" value="${esc(x.date)}" placeholder="2022 - 2026">
+            <label>${_te.eduDateLbl}</label>
+            <input type="text" data-edu="${i}" data-f="date" value="${esc(x.date)}" placeholder="${_te.eduDatePh}">
           </div>
         </div>
       </div>
@@ -2297,25 +2548,25 @@
     renderCustoms();
     // Courses
     els.courseEditor.innerHTML = courses.length === 0
-      ? '<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">اختياري: أضف دوراتك التدريبية أو ورش العمل.</div>'
+      ? `<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">${_te.courseEmpty}</div>`
       : courses.map((x, i) => `
       <div class="entry-box">
         <div class="entry-head">
-          <span>دورة #${i + 1}</span>
-          <button type="button" class="btn danger" data-del-course="${i}">حذف</button>
+          <span>${_te.courseItem(i + 1)}</span>
+          <button type="button" class="btn danger" data-del-course="${i}">${_te.delBtn}</button>
         </div>
         <div class="field">
-          <label>اسم الدورة أو الشهادة</label>
-          <input type="text" data-course="${i}" data-f="title" value="${esc(x.title)}" placeholder="مثلاً: أساسيات التصميم أو Python">
+          <label>${_te.courseTitleLbl}</label>
+          <input type="text" data-course="${i}" data-f="title" value="${esc(x.title)}" placeholder="${_te.courseTitlePh}">
         </div>
         <div class="grid-2">
           <div class="field">
-            <label>الجهة المانحة</label>
-            <input type="text" data-course="${i}" data-f="issuer" value="${esc(x.issuer)}" placeholder="اسم المنصة أو المركز">
+            <label>${_te.courseIssuerLbl}</label>
+            <input type="text" data-course="${i}" data-f="issuer" value="${esc(x.issuer)}" placeholder="${_te.courseIssuerPh}">
           </div>
           <div class="field">
-            <label>السنة</label>
-            <input type="text" data-course="${i}" data-f="date" value="${esc(x.date)}" placeholder="2025">
+            <label>${_te.courseDateLbl}</label>
+            <input type="text" data-course="${i}" data-f="date" value="${esc(x.date)}" placeholder="${_te.courseDatePh}">
           </div>
         </div>
       </div>
@@ -2340,11 +2591,12 @@
 
   function renderCustoms() {
     const box = document.getElementById('customEditor');
+    const _tcust = (typeof UI_TEXT !== 'undefined' && UI_TEXT[lang]) ? UI_TEXT[lang] : UI_TEXT.ar;
     box.innerHTML = customs.map((x, i) => `
       <div class="entry-box">
-        <div class="entry-head"><span>قسم #${i + 1}</span><button type="button" class="btn danger" data-del-custom="${i}">حذف</button></div>
-        <div class="field"><label>عنوان القسم</label><input type="text" data-custom="${i}" data-f="title" value="${esc(x.title)}" placeholder="مثلاً: العمل التطوعي"></div>
-        <div class="field"><label>المحتوى (كل نقطة بسطر)</label><textarea data-custom="${i}" data-f="body">${esc(x.body)}</textarea></div>
+        <div class="entry-head"><span>${_tcust.customItem(i + 1)}</span><button type="button" class="btn danger" data-del-custom="${i}">${_tcust.delBtn}</button></div>
+        <div class="field"><label>${_tcust.customTitleLbl}</label><input type="text" data-custom="${i}" data-f="title" value="${esc(x.title)}" placeholder="${_tcust.customTitlePh}"></div>
+        <div class="field"><label>${_tcust.customBodyLbl}</label><textarea data-custom="${i}" data-f="body">${esc(x.body)}</textarea></div>
       </div>`).join('');
     box.querySelectorAll('[data-custom]').forEach(el => el.addEventListener('input', () => {
       customs[Number(el.dataset.custom)][el.dataset.f] = el.value; save(); renderPreview();
@@ -2831,13 +3083,9 @@
 
   // Language toggle (auto-switches sample content if user hasn't customized it yet)
   els.toggleLangBtn.addEventListener('click', () => {
-    lang = lang === 'ar' ? 'en' : 'ar';
-    if (isDemoData) {
-      applySample(lang);
-      renderEditors();
-    }
-    save(); renderPreview();
-    showToast(lang === 'ar' ? 'تم التبديل للعربية' : 'Switched to English');
+    const next = lang === 'ar' ? 'en' : 'ar';
+    selectLanguage(next, false);
+    showToast(next === 'ar' ? 'تم التبديل للعربية' : 'Switched to English');
   });
 
   els.printBtn.addEventListener('click', () => window.print());
@@ -2879,9 +3127,10 @@
   function syncOrderBtn() {
     const b = document.getElementById('swapOrderBtn');
     if (!b) return;
-    b.textContent = eduFirst
-      ? 'الترتيب: التعليم ← الخبرات'
-      : 'الترتيب: الخبرات ← التعليم';
+    const _to = (typeof UI_TEXT !== 'undefined' && UI_TEXT[lang]) ? UI_TEXT[lang] : null;
+    b.textContent = _to
+      ? (eduFirst ? _to.orderEduFirst : _to.orderExpFirst)
+      : (eduFirst ? 'الترتيب: التعليم ← الخبرات' : 'الترتيب: الخبرات ← التعليم');
   }
 
   const swapOrderBtn = document.getElementById('swapOrderBtn');
@@ -3101,9 +3350,567 @@
     });
   }
 
+
+  const LANG_CHOSEN_KEY = 'firstcv_lang_chosen';
+
+  const UI_TEXT = {
+    ar: {
+      title: 'FirstCV | صانع سيرتك الذاتية مجاناً',
+      brandSub: '• صانع سيرتك الذاتية الأولى (ATS)',
+      langBtn: 'English',
+      newCv: 'CV جديد',
+      newCvConfirm: 'تأكيد المسح؟',
+      coverBtn: 'رسالة تقديم',
+      printBtn: 'طباعة / حفظ PDF',
+      desktopLink: 'نسخة الكمبيوتر',
+      expandPreview: '⤢ تكبير المعاينة',
+      shrinkPreview: '⤡ تصغير المعاينة',
+      tabs: {
+        basics: '1. الأساسيات',
+        exp: '2. الخبرات',
+        edu: '3. التعليم',
+        skills: '4. المهارات',
+        design: '5. التصميم'
+      },
+      basicsTitle: 'المعلومات الشخصية',
+      basicsSub: 'البيانات الأساسية اللي تظهر بأعلى سيرتك الذاتية',
+      photoTitle: 'صورة شخصية (اختياري)',
+      photoSub: 'تبقى بجهازك فقط — أخفيها للـ ATS',
+      uploadPhoto: 'رفع صورة',
+      showPhoto: 'إظهار',
+      removePhoto: 'إزالة',
+      modeFree: 'تحكم يدوي (سحب)',
+      modePreset: 'من الخيارات (ثابت)',
+      photoFreeHint: 'اسحب المربع بيدك لأي مكان على الورقة، ومن النقطة الزرقاء كبّره أو صغّره.',
+      photoSizeLbl: 'الحجم:',
+      photoPosLbl: 'المكان:',
+      posAbove: 'فوق الاسم',
+      posRight: 'يمين الاسم',
+      posLeft: 'يسار الاسم',
+      fullNameLbl: 'الاسم الكامل',
+      jobTitleLbl: 'المسمى الوظيفي',
+      emailLbl: 'البريد الإلكتروني',
+      phoneLbl: 'رقم الهاتف',
+      locationLbl: 'المدينة / البلد',
+      websiteLbl: 'رابط الأعمال أو LinkedIn',
+      websitePh: 'الصق رابط حسابك هنا',
+      qrToggle: 'إظهار باركود QR للرابط',
+      qrPosOpts: {
+        contact: 'مع بيانات التواصل',
+        tr: 'أعلى اليمين',
+        tl: 'أعلى اليسار',
+        br: 'أسفل اليمين',
+        bl: 'أسفل اليسار'
+      },
+      birthDateLbl: 'تاريخ الميلاد (اختياري)',
+      birthDatePh: 'مثلاً: 2002/05/14',
+      nationalityLbl: 'الجنسية (اختياري)',
+      licenseLbl: 'رخصة القيادة (اختياري)',
+      licensePh: 'مثلاً: فئة B',
+      website2Lbl: 'رابط ثاني (GitHub / Portfolio)',
+      summaryLbl: 'نبذة مهنية قصيرة',
+      quickFillLbl: 'جاهز لتخصصك:',
+      presets: {
+        grad: 'خريج جديد',
+        dev: 'مبرمج',
+        acc: 'محاسب',
+        des: 'مصمم',
+        sales: 'مبيعات',
+        eng: 'مهندس'
+      },
+      expTitle: 'الخبرات والمشاريع',
+      expSub: 'أضف شغلك السابق أو مشاريعك الجامعية والشخصية',
+      addExp: '+ إضافة خبرة',
+      eduTitle: 'التعليم والشهادات',
+      eduSub: 'شهادتك الجامعية، الدبلوم، أو الكليات',
+      addEdu: '+ إضافة شهادة',
+      coursesTitle: 'الدورات والتدريب (اختياري)',
+      addCourse: '+ إضافة دورة',
+      skillsTitle: 'المهارات واللغات',
+      skillsSub: 'رتب نقاط قوتك حتى تظهر بوضوح لأنظمة الفرز (ATS)',
+      skillsLbl: 'المهارات',
+      skillsHint: 'افصل بين كل مهارة والثانية بفاصلة ( , )',
+      langsLbl: 'اللغات',
+      langsHint: 'اكتب المستوى بين قوسين، مثلاً: العربية (اللغة الأم), الإنجليزية (جيدة جداً)',
+      customTitle: 'أقسام إضافية (تطوع، جوائز، هوايات...)',
+      addCustom: '+ إضافة قسم',
+      designTitle: 'ترتيب وتصميم الـ CV',
+      designSub: 'كل خيارات الشكل والألوان وحجم الخط بمكان واحد بدون خربطة',
+      tplCardTitle: 'القالب',
+      tpls: {
+        modern: 'عصري (عمودين)',
+        classic: 'كلاسيك (ATS)',
+        minimal: 'بسيط (Minimal)'
+      },
+      colorCardTitle: 'لون السيرة الذاتية',
+      customColor: 'مخصص',
+      frameCardTitle: 'إطار الورقة',
+      frames: {
+        none: 'بدون إطار (ATS)',
+        thin: 'إطار رفيع',
+        double: 'إطار مزدوج',
+        corners: 'زوايا عصرية',
+        topbar: 'شريط علوي'
+      },
+      fontCardTitle: 'حجم الخط',
+      spaceCardTitle: 'المسافة بين السطور والأقسام',
+      backupCardTitle: 'ترتيب الأقسام والنسخة الاحتياطية',
+      orderExpFirst: 'الترتيب: الخبرات ← التعليم',
+      orderEduFirst: 'الترتيب: التعليم ← الخبرات',
+      exportJson: 'حفظ نسخة',
+      importJson: 'استرجاع نسخة',
+      exportDoc: 'تصدير Word (.doc)',
+      packBtn: 'نقل لجهاز ثاني: نسخ كود النقل',
+      transferPh: 'الصق كود النقل هنا ثم اضغط استيراد',
+      unpackBtn: 'استيراد من كود النقل',
+      suggestBtn: 'اقترح لي ستايل جاهز',
+      prevStep: 'السابق',
+      nextStep: 'التالي',
+      stepFmt: (i, n) => `الخطوة ${i} من ${n}`,
+      progFull: 'مكتمل 100% — جاهز للطباعة',
+      progFmt: s => `مكتمل ${s}%`,
+      coverTitle: 'رسالة التقديم الجاهزة',
+      closeBtn: 'إغلاق',
+      tabEmail: 'رسالة إيميل',
+      tabWhatsapp: 'رسالة واتساب',
+      copyMsg: 'نسخ الرسالة',
+      expEmpty: 'ماكو خبرات مضافة. اضغط "+ إضافة خبرة".',
+      expItem: i => `خبرة / مشروع #${i}`,
+      expRoleLbl: 'المسمى أو اسم المشروع',
+      expRolePh: 'مثلاً: متدرب تطوير ويب',
+      expCompLbl: 'الجهة / الشركة',
+      expCompPh: 'اسم الشركة أو مشروع شخصي',
+      expDateLbl: 'الفترة الزمنية',
+      expDatePh: 'مثلاً: 2024 - الحالي',
+      expDescLbl: 'أهم المهام والإنجازات',
+      expDescPh: 'اكتب كل نقطة بسطر منفصل',
+      eduEmpty: 'ماكو شهادات مضافة. اضغط "+ إضافة شهادة".',
+      eduItem: i => `شهادة #${i}`,
+      eduDegLbl: 'الدرجة العلمية / التخصص',
+      eduDegPh: 'مثلاً: بكالوريوس علوم حاسوب',
+      eduSchoolLbl: 'الجامعة / المعهد',
+      eduSchoolPh: 'اسم الجامعة',
+      eduDateLbl: 'سنة التخرج أو الفترة',
+      eduDatePh: '2022 - 2026',
+      courseEmpty: 'اختياري: أضف دوراتك التدريبية أو ورش العمل.',
+      courseItem: i => `دورة #${i}`,
+      courseTitleLbl: 'اسم الدورة أو الشهادة',
+      courseTitlePh: 'مثلاً: أساسيات التصميم أو Python',
+      courseIssuerLbl: 'الجهة المانحة',
+      courseIssuerPh: 'اسم المنصة أو المركز',
+      courseDateLbl: 'السنة',
+      courseDatePh: '2025',
+      customItem: i => `قسم #${i}`,
+      customTitleLbl: 'عنوان القسم',
+      customTitlePh: 'مثلاً: العمل التطوعي',
+      customBodyLbl: 'المحتوى (كل نقطة بسطر)',
+      delBtn: 'حذف'
+    },
+    en: {
+      title: 'FirstCV | Free ATS CV Builder',
+      brandSub: '• Free ATS Resume Builder',
+      langBtn: 'Arabic',
+      newCv: 'New CV',
+      newCvConfirm: 'Confirm clear?',
+      coverBtn: 'Cover Letter',
+      printBtn: 'Print / Save PDF',
+      desktopLink: 'Desktop View',
+      expandPreview: '⤢ Expand Preview',
+      shrinkPreview: '⤡ Shrink Preview',
+      tabs: {
+        basics: '1. Basics',
+        exp: '2. Experience',
+        edu: '3. Education',
+        skills: '4. Skills',
+        design: '5. Design'
+      },
+      basicsTitle: 'Personal Information',
+      basicsSub: 'Your core details shown at the top of your CV',
+      photoTitle: 'Profile Photo (Optional)',
+      photoSub: 'Stays on your device only — hide for ATS',
+      uploadPhoto: 'Upload Photo',
+      showPhoto: 'Show',
+      removePhoto: 'Remove',
+      modeFree: 'Manual (Drag)',
+      modePreset: 'Preset (Fixed)',
+      photoFreeHint: 'Drag the box anywhere on the page, and resize using the blue dot.',
+      photoSizeLbl: 'Size:',
+      photoPosLbl: 'Position:',
+      posAbove: 'Above Name',
+      posRight: 'Right of Name',
+      posLeft: 'Left of Name',
+      fullNameLbl: 'Full Name',
+      jobTitleLbl: 'Job Title',
+      emailLbl: 'Email Address',
+      phoneLbl: 'Phone Number',
+      locationLbl: 'City / Country',
+      websiteLbl: 'Portfolio or LinkedIn',
+      websitePh: 'Paste your profile link here',
+      qrToggle: 'Show QR code for link',
+      qrPosOpts: {
+        contact: 'With contact info',
+        tr: 'Top Right',
+        tl: 'Top Left',
+        br: 'Bottom Right',
+        bl: 'Bottom Left'
+      },
+      birthDateLbl: 'Date of Birth (Optional)',
+      birthDatePh: 'e.g. 2002/05/14',
+      nationalityLbl: 'Nationality (Optional)',
+      licenseLbl: 'Driver License (Optional)',
+      licensePh: 'e.g. Category B',
+      website2Lbl: 'Second Link (GitHub / Portfolio)',
+      summaryLbl: 'Professional Summary',
+      quickFillLbl: 'Quick fill:',
+      presets: {
+        grad: 'Fresh Grad',
+        dev: 'Developer',
+        acc: 'Accountant',
+        des: 'Designer',
+        sales: 'Sales',
+        eng: 'Engineer'
+      },
+      expTitle: 'Experience & Projects',
+      expSub: 'Add previous jobs, internships, or key projects',
+      addExp: '+ Add Experience',
+      eduTitle: 'Education',
+      eduSub: 'Your university degree, diploma, or college',
+      addEdu: '+ Add Education',
+      coursesTitle: 'Courses & Certifications (Optional)',
+      addCourse: '+ Add Course',
+      skillsTitle: 'Skills & Languages',
+      skillsSub: 'Highlight your strengths clearly for ATS scanners',
+      skillsLbl: 'Skills',
+      skillsHint: 'Separate each skill with a comma ( , )',
+      langsLbl: 'Languages',
+      langsHint: 'Put level in parentheses, e.g. Arabic (Native), English (Very Good)',
+      customTitle: 'Extra Sections (Volunteering, Awards...)',
+      addCustom: '+ Add Section',
+      designTitle: 'Layout & Design',
+      designSub: 'All template, color, and spacing controls in one place',
+      tplCardTitle: 'Template',
+      tpls: {
+        modern: 'Modern (2-Col)',
+        classic: 'Classic (ATS)',
+        minimal: 'Minimal'
+      },
+      colorCardTitle: 'CV Accent Color',
+      customColor: 'Custom',
+      frameCardTitle: 'Page Frame',
+      frames: {
+        none: 'No Frame (ATS)',
+        thin: 'Thin Border',
+        double: 'Double Frame',
+        corners: 'Modern Corners',
+        topbar: 'Top Accent Bar'
+      },
+      fontCardTitle: 'Font Size',
+      spaceCardTitle: 'Line & Section Spacing',
+      backupCardTitle: 'Section Order & Backup',
+      orderExpFirst: 'Order: Experience → Education',
+      orderEduFirst: 'Order: Education → Experience',
+      exportJson: 'Save Backup',
+      importJson: 'Restore Backup',
+      exportDoc: 'Export Word (.doc)',
+      packBtn: 'Move to another device: Copy code',
+      transferPh: 'Paste transfer code here, then tap Import',
+      unpackBtn: 'Import from transfer code',
+      suggestBtn: 'Suggest a Style',
+      prevStep: 'Previous',
+      nextStep: 'Next',
+      stepFmt: (i, n) => `Step ${i} of ${n}`,
+      progFull: '100% Complete — Ready to Print',
+      progFmt: s => `${s}% Complete`,
+      coverTitle: 'Ready-Made Cover Message',
+      closeBtn: 'Close',
+      tabEmail: 'Email',
+      tabWhatsapp: 'WhatsApp',
+      copyMsg: 'Copy Message',
+      expEmpty: 'No experience added yet. Click "+ Add Experience".',
+      expItem: i => `Experience / Project #${i}`,
+      expRoleLbl: 'Role or Project Name',
+      expRolePh: 'e.g. Web Development Intern',
+      expCompLbl: 'Company / Organization',
+      expCompPh: 'Company or personal project',
+      expDateLbl: 'Period',
+      expDatePh: 'e.g. 2024 - Present',
+      expDescLbl: 'Key Tasks & Achievements',
+      expDescPh: 'Write each bullet point on a new line',
+      eduEmpty: 'No education added yet. Click "+ Add Education".',
+      eduItem: i => `Education #${i}`,
+      eduDegLbl: 'Degree / Major',
+      eduDegPh: 'e.g. B.Sc. in Computer Science',
+      eduSchoolLbl: 'University / Institute',
+      eduSchoolPh: 'University name',
+      eduDateLbl: 'Graduation Year / Period',
+      eduDatePh: '2022 - 2026',
+      courseEmpty: 'Optional: add courses, workshops, or certificates.',
+      courseItem: i => `Course #${i}`,
+      courseTitleLbl: 'Course or Certificate Name',
+      courseTitlePh: 'e.g. UI Design or Python Basics',
+      courseIssuerLbl: 'Issuer / Platform',
+      courseIssuerPh: 'Platform or organization',
+      courseDateLbl: 'Year',
+      courseDatePh: '2025',
+      customItem: i => `Section #${i}`,
+      customTitleLbl: 'Section Title',
+      customTitlePh: 'e.g. Volunteering',
+      customBodyLbl: 'Content (one point per line)',
+      delBtn: 'Delete'
+    }
+  };
+
+  function setText(el, val) {
+    if (el && typeof val === 'string') el.textContent = val;
+  }
+
+  function applyUILanguage() {
+    const t = UI_TEXT[lang] || UI_TEXT.ar;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.title;
+
+    setText(document.querySelector('.brand-title .sub'), t.brandSub);
+    setText(els.toggleLangBtn, t.langBtn);
+    setText(els.clearAllBtn, clearArm ? t.newCvConfirm : t.newCv);
+    setText(document.getElementById('openCoverMsgBtn'), t.coverBtn);
+    setText(els.printBtn, t.printBtn);
+    setText(document.querySelector('.header-actions a[href*="index.html"]'), t.desktopLink);
+
+    const mSizeBtn = document.getElementById('mSize');
+    const prevCol = document.querySelector('.preview-column');
+    if (mSizeBtn && prevCol) {
+      mSizeBtn.textContent = prevCol.classList.contains('big') ? t.shrinkPreview : t.expandPreview;
+    }
+
+    document.querySelectorAll('.tab[data-tab]').forEach(btn => {
+      if (t.tabs[btn.dataset.tab]) btn.textContent = t.tabs[btn.dataset.tab];
+    });
+
+    const basicsPane = document.querySelector('.tab-pane[data-pane="basics"]');
+    if (basicsPane) {
+      setText(basicsPane.querySelector('.pane-head h2'), t.basicsTitle);
+      setText(basicsPane.querySelector('.pane-head p'), t.basicsSub);
+      setText(basicsPane.querySelector('.photo-label-txt'), t.photoTitle);
+      setText(basicsPane.querySelector('.photo-label-sub'), t.photoSub);
+      setText(basicsPane.querySelector('label[for="photoInput"]'), t.uploadPhoto);
+      const toggleLbl = document.getElementById('photoToggleWrap');
+      if (toggleLbl) {
+        const chk = toggleLbl.querySelector('input');
+        toggleLbl.textContent = '';
+        if (chk) toggleLbl.appendChild(chk);
+        toggleLbl.appendChild(document.createTextNode(' ' + t.showPhoto));
+      }
+      setText(els.removePhotoBtn, t.removePhoto);
+      setText(els.modeFreeBtn, t.modeFree);
+      setText(els.modePresetBtn, t.modePreset);
+      setText(els.photoFreeHint, t.photoFreeHint);
+
+      const optSpans = basicsPane.querySelectorAll('.photo-preset-opts .opt-group > span:first-child');
+      if (optSpans[0]) optSpans[0].textContent = t.photoSizeLbl;
+      if (optSpans[1]) optSpans[1].textContent = t.photoPosLbl;
+      if (els.presetPosSelect) {
+        const oAbove = els.presetPosSelect.querySelector('option[value="above"]');
+        const oRight = els.presetPosSelect.querySelector('option[value="right"]');
+        const oLeft = els.presetPosSelect.querySelector('option[value="left"]');
+        setText(oAbove, t.posAbove);
+        setText(oRight, t.posRight);
+        setText(oLeft, t.posLeft);
+      }
+
+      const labelFor = (id, text) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        const field = input.closest('.field');
+        if (field) setText(field.querySelector('label'), text);
+      };
+      labelFor('fullName', t.fullNameLbl);
+      labelFor('jobTitle', t.jobTitleLbl);
+      labelFor('email', t.emailLbl);
+      labelFor('phone', t.phoneLbl);
+      labelFor('location', t.locationLbl);
+      labelFor('website', t.websiteLbl);
+      labelFor('birthDate', t.birthDateLbl);
+      labelFor('nationality', t.nationalityLbl);
+      labelFor('license', t.licenseLbl);
+      labelFor('website2', t.website2Lbl);
+      labelFor('summary', t.summaryLbl);
+
+      if (els.website) els.website.placeholder = t.websitePh;
+      if (els.birthDate) els.birthDate.placeholder = t.birthDatePh;
+      if (els.license) els.license.placeholder = t.licensePh;
+
+      const qrLbl = basicsPane.querySelector('.qr-toggle-label');
+      if (qrLbl) {
+        const chk = qrLbl.querySelector('input');
+        qrLbl.textContent = '';
+        if (chk) qrLbl.appendChild(chk);
+        qrLbl.appendChild(document.createTextNode(' ' + t.qrToggle));
+      }
+      const qrSel = document.getElementById('qrPosSelect');
+      if (qrSel) {
+        Object.keys(t.qrPosOpts).forEach(k => {
+          setText(qrSel.querySelector(`option[value="${k}"]`), t.qrPosOpts[k]);
+        });
+      }
+
+      setText(basicsPane.querySelector('.quick-fill-label'), t.quickFillLbl);
+      basicsPane.querySelectorAll('.chip-fill[data-preset]').forEach(btn => {
+        if (t.presets[btn.dataset.preset]) btn.textContent = t.presets[btn.dataset.preset];
+      });
+    }
+
+    const expPane = document.querySelector('.tab-pane[data-pane="exp"]');
+    if (expPane) {
+      setText(expPane.querySelector('.pane-head h2'), t.expTitle);
+      setText(expPane.querySelector('.pane-head p'), t.expSub);
+      setText(els.addExpBtn, t.addExp);
+    }
+
+    const eduPane = document.querySelector('.tab-pane[data-pane="edu"]');
+    if (eduPane) {
+      setText(eduPane.querySelector('.pane-head h2'), t.eduTitle);
+      setText(eduPane.querySelector('.pane-head p'), t.eduSub);
+      setText(els.addEduBtn, t.addEdu);
+      setText(eduPane.querySelector('.sub-divider h3'), t.coursesTitle);
+      setText(els.addCourseBtn, t.addCourse);
+    }
+
+    const skillsPane = document.querySelector('.tab-pane[data-pane="skills"]');
+    if (skillsPane) {
+      setText(skillsPane.querySelector('.pane-head h2'), t.skillsTitle);
+      setText(skillsPane.querySelector('.pane-head p'), t.skillsSub);
+      const skField = els.skills && els.skills.closest('.field');
+      if (skField) setText(skField.querySelector('label'), t.skillsLbl);
+      const lgField = els.languages && els.languages.closest('.field');
+      if (lgField) setText(lgField.querySelector('label'), t.langsLbl);
+      const hints = skillsPane.querySelectorAll('.hint-text');
+      if (hints[0]) hints[0].textContent = t.skillsHint;
+      if (hints[1]) hints[1].textContent = t.langsHint;
+      setText(skillsPane.querySelector('.sub-divider h3'), t.customTitle);
+      setText(document.getElementById('addCustomBtn'), t.addCustom);
+    }
+
+    const designPane = document.querySelector('.tab-pane[data-pane="design"]');
+    if (designPane) {
+      setText(designPane.querySelector('.pane-head h2'), t.designTitle);
+      setText(designPane.querySelector('.pane-head p'), t.designSub);
+      const cards = designPane.querySelectorAll('.design-card');
+      if (cards[0]) setText(cards[0].querySelector('.design-card-title'), t.tplCardTitle);
+      if (cards[1]) {
+        setText(cards[1].querySelector('.design-card-title'), t.colorCardTitle);
+        setText(cards[1].querySelector('.color-picker-wrap span'), t.customColor);
+      }
+      if (cards[2]) setText(cards[2].querySelector('.design-card-title'), t.frameCardTitle);
+      if (cards[3]) {
+        const titles = cards[3].querySelectorAll('.design-card-title');
+        if (titles[0]) titles[0].textContent = t.fontCardTitle;
+        if (titles[1]) titles[1].textContent = t.spaceCardTitle;
+      }
+      if (cards[4]) setText(cards[4].querySelector('.design-card-title'), t.backupCardTitle);
+
+      designPane.querySelectorAll('.tpl-btn[data-tpl]').forEach(b => {
+        if (t.tpls[b.dataset.tpl]) b.textContent = t.tpls[b.dataset.tpl];
+      });
+      designPane.querySelectorAll('.frame-btn[data-frame]').forEach(b => {
+        if (t.frames[b.dataset.frame]) b.textContent = t.frames[b.dataset.frame];
+      });
+      setText(document.getElementById('exportJsonBtn'), t.exportJson);
+      setText(designPane.querySelector('label[for="importJsonInput"]'), t.importJson);
+      setText(document.getElementById('exportDocBtn'), t.exportDoc);
+      setText(document.getElementById('packBtn'), t.packBtn);
+      const tb = document.getElementById('transferBox');
+      if (tb) tb.placeholder = t.transferPh;
+      setText(document.getElementById('unpackBtn'), t.unpackBtn);
+      setText(document.getElementById('suggestStyleBtn'), t.suggestBtn);
+    }
+
+    setText(els.prevStepBtn, t.prevStep);
+    const idx = TAB_ORDER.indexOf(currentTab);
+    setText(els.stepIndicator, t.stepFmt(idx + 1, TAB_ORDER.length));
+    setText(els.nextStepBtn, idx === TAB_ORDER.length - 1 ? t.printBtn : t.nextStep);
+
+    setText(document.getElementById('coverMsgTitle'), t.coverTitle);
+    setText(document.getElementById('closeCoverMsgBtn'), t.closeBtn);
+    setText(document.querySelector('.modal-tab[data-msg-type="email"]'), t.tabEmail);
+    setText(document.querySelector('.modal-tab[data-msg-type="whatsapp"]'), t.tabWhatsapp);
+    setText(document.getElementById('copyCoverMsgBtn'), t.copyMsg);
+
+    syncOrderBtn();
+    updateCompletion();
+    if (typeof applyTheme === 'function') applyTheme();
+  }
+
+  function selectLanguage(chosenLang, closePicker) {
+    lang = chosenLang === 'en' ? 'en' : 'ar';
+    if (isDemoData) {
+      applySample(lang);
+    }
+    try { localStorage.setItem(LANG_CHOSEN_KEY, '1'); } catch (e) {}
+    save();
+    applyUILanguage();
+    renderEditors();
+    renderPreview();
+    if (closePicker) {
+      const picker = document.getElementById('langPickerModal');
+      if (picker) picker.classList.remove('open');
+    }
+  }
+
+  const langPickerModal = document.getElementById('langPickerModal');
+  if (langPickerModal) {
+    langPickerModal.querySelectorAll('[data-pick-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectLanguage(btn.dataset.pickLang, true);
+        showToast(btn.dataset.pickLang === 'ar' ? 'تم اختيار العربية' : 'English selected');
+      });
+    });
+    let hasChosen = false;
+    try { hasChosen = localStorage.getItem(LANG_CHOSEN_KEY) === '1'; } catch (e) {}
+    if (!hasChosen) {
+      langPickerModal.classList.add('open');
+    }
+  }
+
+
+  const THEME_KEY = 'firstcv_theme';
+  let theme = 'light';
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
+  } catch (e) {}
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    const btn = document.getElementById('toggleThemeBtn');
+    if (btn) {
+      if (lang === 'en') {
+        btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      } else {
+        btn.textContent = theme === 'dark' ? '☀️ فاتح' : '🌙 داكن';
+      }
+    }
+  }
+
+  const toggleThemeBtn = document.getElementById('toggleThemeBtn');
+  if (toggleThemeBtn) {
+    toggleThemeBtn.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+      applyTheme();
+      showToast(
+        lang === 'en'
+          ? (theme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled')
+          : (theme === 'dark' ? 'تم تفعيل الوضع الداكن' : 'تم تفعيل الوضع الفاتح')
+      );
+    });
+  }
+
   syncFrameButtons();
   syncOrderBtn();
   setTab('design');
+  applyUILanguage();
+  applyTheme();
   renderEditors();
   renderPreview();
 })();
