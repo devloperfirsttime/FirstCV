@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if(window.innerWidth<700&&!/desktop=1/.test(location.search))location.replace('mobile.html');</script>
 <title>FirstCV | صانع سيرتك الذاتية مجاناً</title>
 <meta name="description" content="FirstCV — صانع سيرة ذاتية مجاني بالكامل، متوافق مع أنظمة ATS، يدعم العربية والإنجليزية وبدون علامة مائية أو تسجيل حساب.">
 <meta name="theme-color" content="#1d4ed8">
@@ -1526,6 +1527,23 @@
     .cv-paper.tpl-modern .cv-sidebar { padding: 14mm 8mm !important; }
     .cv-paper.tpl-modern .cv-main { padding: 14mm 12mm !important; }
   }
+@media (max-width: 980px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .editor-shell, .preview-column, .tab-body, .preview-wrap { min-width: 0; max-width: 100%; }
+  .tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 680px) {
+  .cv-paper.tpl-modern { grid-template-columns: minmax(0, 1fr); }
+}
+.cv-paper .cv-contact span, .cv-paper .cv-contact bdi { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.cv-paper { position: relative; }
+.cv-qr-float { position: absolute; z-index: 5; }
+.cv-qr-float .cv-qr-box { margin: 0; }
+.qr-tr { top: 16px; right: 16px; }
+.qr-tl { top: 16px; left: 16px; }
+.qr-br { bottom: 16px; right: 16px; }
+.qr-bl { bottom: 16px; left: 16px; }
 </style>
 </head>
 <body>
@@ -1550,16 +1568,16 @@
   <main class="layout">
     <section class="editor-shell" aria-label="محرر السيرة الذاتية">
       <div class="tabs" role="tablist">
-        <button type="button" class="tab active" data-tab="design" role="tab">1. التصميم</button>
-        <button type="button" class="tab" data-tab="basics" role="tab">2. الأساسيات</button>
-        <button type="button" class="tab" data-tab="exp" role="tab">3. الخبرات</button>
-        <button type="button" class="tab" data-tab="edu" role="tab">4. التعليم</button>
-        <button type="button" class="tab" data-tab="skills" role="tab">5. المهارات</button>
+        <button type="button" class="tab active" data-tab="basics" role="tab">1. الأساسيات</button>
+        <button type="button" class="tab" data-tab="exp" role="tab">2. الخبرات</button>
+        <button type="button" class="tab" data-tab="edu" role="tab">3. التعليم</button>
+        <button type="button" class="tab" data-tab="skills" role="tab">4. المهارات</button>
+        <button type="button" class="tab" data-tab="design" role="tab">5. التصميم</button>
       </div>
 
       <div class="tab-body">
         <!-- Tab 1: Basics -->
-        <div class="tab-pane" data-pane="basics">
+        <div class="tab-pane active" data-pane="basics">
           <div class="pane-head">
             <div>
               <h2>المعلومات الشخصية</h2>
@@ -1635,12 +1653,21 @@
             </div>
             <div class="field">
               <label>رابط الأعمال أو LinkedIn</label>
-              <input type="text" id="website" value="linkedin.com/in/username" dir="ltr">
+              <input type="text" id="website" value="" placeholder="الصق رابط حسابك هنا" dir="ltr">
               <label class="qr-toggle-label">
                 <input type="checkbox" id="showQrChk">
                 إظهار باركود QR للرابط
               </label>
+              <select id="qrPosSelect" aria-label="مكان الباركود" style="margin-top:6px;width:100%;padding:8px;border-radius:10px;border:1px solid #cbd5e1;"><option value="contact">مع بيانات التواصل</option><option value="tr">أعلى اليمين</option><option value="tl">أعلى اليسار</option><option value="br">أسفل اليمين</option><option value="bl">أسفل اليسار</option></select>
             </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>تاريخ الميلاد (اختياري)</label><input type="text" id="birthDate" value="" placeholder="مثلاً: 2002/05/14"></div>
+            <div class="field"><label>الجنسية (اختياري)</label><input type="text" id="nationality" value=""></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>رخصة القيادة (اختياري)</label><input type="text" id="license" value="" placeholder="مثلاً: فئة B"></div>
+            <div class="field"><label>رابط ثاني (GitHub / Portfolio)</label><input type="text" id="website2" value="" dir="ltr"></div>
           </div>
           <div class="field">
             <label>نبذة مهنية قصيرة</label>
@@ -1705,10 +1732,15 @@
             <input type="text" id="languages" value="العربية (اللغة الأم), الإنجليزية (جيدة)">
           </div>
           <p class="hint-text">اكتب المستوى بين قوسين، مثلاً: العربية (اللغة الأم), الإنجليزية (جيدة جداً)</p>
+          <div class="sub-divider">
+            <h3>أقسام إضافية (تطوع، جوائز، هوايات...)</h3>
+            <button type="button" class="btn soft" id="addCustomBtn">+ إضافة قسم</button>
+          </div>
+          <div id="customEditor"></div>
         </div>
 
         <!-- Tab 5: Design & Layout (all design controls unified) -->
-        <div class="tab-pane active" data-pane="design">
+        <div class="tab-pane" data-pane="design">
           <div class="pane-head">
             <div>
               <h2>ترتيب وتصميم الـ CV</h2>
@@ -1770,6 +1802,10 @@
                 <button type="button" class="btn" id="exportJsonBtn" style="justify-content:center;font-size:0.74rem;">حفظ نسخة</button>
                 <label for="importJsonInput" class="btn" style="justify-content:center;font-size:0.74rem;cursor:pointer;">استرجاع نسخة</label>
                 <input type="file" id="importJsonInput" class="hidden-file" accept=".json,application/json">
+                <button type="button" class="btn" id="exportDocBtn" style="justify-content:center;font-size:0.74rem;grid-column:1/-1;">تصدير Word (.doc)</button>
+                <button type="button" class="btn" id="packBtn" style="justify-content:center;font-size:0.74rem;grid-column:1/-1;">نقل لجهاز ثاني: نسخ كود النقل</button>
+                <textarea id="transferBox" placeholder="الصق كود النقل هنا ثم اضغط استيراد" style="grid-column:1/-1;width:100%;min-height:70px;font-size:16px;direction:ltr;"></textarea>
+                <button type="button" class="btn" id="unpackBtn" style="justify-content:center;font-size:0.74rem;grid-column:1/-1;">استيراد من كود النقل</button>
               </div>
             </div>
 
@@ -1821,10 +1857,13 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (() => {
+  function cleanUrl(u) { const x = (u || '').trim(); if (!x) return ''; try { const p = new URL(x.indexOf('//') > -1 ? x : 'https://' + x); return (p.host.replace('www.', '') + decodeURIComponent(p.pathname)).replace(/[/]+$/, ''); } catch (e) { return x; } }
+  function makeQr(u) { try { const q = qrcode(0, 'M'); q.addData(u); q.make(); return q.createDataURL(6, 2); } catch (e) { return ''; } }
   const STORE_KEY = 'firstcv_app_v6';
-  const TAB_ORDER = ['design', 'basics', 'exp', 'edu', 'skills'];
+  const TAB_ORDER = ['basics', 'exp', 'edu', 'skills', 'design'];
 
   const SAMPLES = {
     ar: {
@@ -1833,7 +1872,7 @@
       email: 'name@email.com',
       phone: '07XX XXX XXXX',
       location: 'المدينة، البلد',
-      website: 'linkedin.com/in/username',
+      website: '',
       summary: 'اكتب هنا نبذة قصيرة عنك، خبرتك أو تخصصك، وما الذي تطمح لتحقيقه في الوظيفة القادمة.',
       skills: 'مهارة 1, مهارة 2, مهارة 3, مهارة 4, مهارة 5',
       languages: 'العربية (اللغة الأم), الإنجليزية (جيدة)',
@@ -1866,7 +1905,7 @@
       email: 'name@email.com',
       phone: '+964 7XX XXX XXXX',
       location: 'City, Country',
-      website: 'linkedin.com/in/username',
+      website: '',
       summary: 'Write a short professional summary about your background, key strengths, and career goals.',
       skills: 'Skill 1, Skill 2, Skill 3, Skill 4, Skill 5',
       languages: 'Arabic (Native), English (Good)',
@@ -1903,7 +1942,7 @@
     link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`
   };
 
-  let currentTab = 'design';
+  let currentTab = 'basics';
   let currentTpl = 'modern';
   let currentFrame = 'none';
   let suggestIdx = 0;
@@ -1918,6 +1957,7 @@
   let spaceScale = 100;
   let eduFirst = false;
   let showQr = false;
+  let qrPos = 'contact';
   let coverMsgType = 'email';
 
   const ROLE_PRESETS = {
@@ -1987,6 +2027,7 @@
   let experiences = SAMPLES.ar.experiences.map(x => ({ ...x }));
   let educations = SAMPLES.ar.educations.map(x => ({ ...x }));
   let courses = SAMPLES.ar.courses.map(x => ({ ...x }));
+  let customs = [];
   let clearArm = false;
   let clearTimer = null;
 
@@ -2000,6 +2041,10 @@
     summary: document.getElementById('summary'),
     skills: document.getElementById('skills'),
     languages: document.getElementById('languages'),
+    birthDate: document.getElementById('birthDate'),
+    nationality: document.getElementById('nationality'),
+    license: document.getElementById('license'),
+    website2: document.getElementById('website2'),
     photoInput: document.getElementById('photoInput'),
     photoThumb: document.getElementById('photoThumb'),
     photoToggleWrap: document.getElementById('photoToggleWrap'),
@@ -2111,7 +2156,7 @@
   function save() {
     try {
       const data = {
-        lang, accent, currentTpl, currentFrame, fontScale, spaceScale, eduFirst, showQr, isDemoData,
+        lang, accent, currentTpl, currentFrame, fontScale, spaceScale, eduFirst, showQr, qrPos, isDemoData,
         photoDataUrl, showPhoto, photoMode, photoSize, photoX, photoY, presetPos, experiences, educations, courses,
         fullName: els.fullName.value,
         jobTitle: els.jobTitle.value,
@@ -2121,7 +2166,8 @@
         website: els.website.value,
         summary: els.summary.value,
         skills: els.skills.value,
-        languages: els.languages.value
+        languages: els.languages.value,
+        birthDate: els.birthDate.value, nationality: els.nationality.value, license: els.license.value, website2: els.website2.value, customs
       };
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
     } catch (e) {}
@@ -2139,6 +2185,7 @@
       if (typeof raw.spaceScale === 'number') spaceScale = Math.max(80, Math.min(150, raw.spaceScale));
       if (typeof raw.eduFirst === 'boolean') eduFirst = raw.eduFirst;
       if (typeof raw.showQr === 'boolean') showQr = raw.showQr;
+      if (['contact','tr','tl','br','bl'].includes(raw.qrPos)) qrPos = raw.qrPos;
       if (typeof raw.isDemoData === 'boolean') isDemoData = raw.isDemoData;
       if (typeof raw.photoDataUrl === 'string') photoDataUrl = raw.photoDataUrl;
       if (typeof raw.showPhoto === 'boolean') showPhoto = raw.showPhoto;
@@ -2150,9 +2197,11 @@
       if (Array.isArray(raw.experiences)) experiences = raw.experiences;
       if (Array.isArray(raw.educations)) educations = raw.educations;
       if (Array.isArray(raw.courses)) courses = raw.courses;
-      ['fullName','jobTitle','email','phone','location','website','summary','skills','languages'].forEach(k => {
+      if (Array.isArray(raw.customs)) customs = raw.customs;
+      ['fullName','jobTitle','email','phone','location','website','summary','skills','languages','birthDate','nationality','license','website2'].forEach(k => {
         if (typeof raw[k] === 'string') els[k].value = raw[k];
       });
+      if (els.website.value.trim() === 'linkedin.com/in/username') els.website.value = '';
     } catch (e) {}
   }
 
@@ -2245,6 +2294,7 @@
       });
     });
 
+    renderCustoms();
     // Courses
     els.courseEditor.innerHTML = courses.length === 0
       ? '<div class="entry-box" style="text-align:center;color:var(--muted);font-size:0.83rem;">اختياري: أضف دوراتك التدريبية أو ورش العمل.</div>'
@@ -2288,6 +2338,22 @@
     });
   }
 
+  function renderCustoms() {
+    const box = document.getElementById('customEditor');
+    box.innerHTML = customs.map((x, i) => `
+      <div class="entry-box">
+        <div class="entry-head"><span>قسم #${i + 1}</span><button type="button" class="btn danger" data-del-custom="${i}">حذف</button></div>
+        <div class="field"><label>عنوان القسم</label><input type="text" data-custom="${i}" data-f="title" value="${esc(x.title)}" placeholder="مثلاً: العمل التطوعي"></div>
+        <div class="field"><label>المحتوى (كل نقطة بسطر)</label><textarea data-custom="${i}" data-f="body">${esc(x.body)}</textarea></div>
+      </div>`).join('');
+    box.querySelectorAll('[data-custom]').forEach(el => el.addEventListener('input', () => {
+      customs[Number(el.dataset.custom)][el.dataset.f] = el.value; save(); renderPreview();
+    }));
+    box.querySelectorAll('[data-del-custom]').forEach(b => b.addEventListener('click', () => {
+      customs.splice(Number(b.dataset.delCustom), 1); save(); renderCustoms(); renderPreview();
+    }));
+  }
+
   function renderPreview() {
     els.cvPaper.style.setProperty('--cv-accent', accent);
     els.cvPaper.style.setProperty('--cv-scale', String(fontScale / 100));
@@ -2312,11 +2378,16 @@
           : `<div class="cv-photo-free is-empty" id="freePhotoBox" style="left:${photoX}px;top:${photoY}px;width:${photoSize}px;height:${photoSize}px;" title="${addPhotoLabel}">${camSvg}<span class="lbl">${addPhotoLabel}</span><div class="cv-photo-resize" id="freePhotoResize" title="${lang === 'ar' ? 'اسحب لتغيير الحجم' : 'Drag to resize'}"></div></div>`)
       : '';
 
+    const lbl = (a, e, v) => (v || '').trim() ? `${lang === 'ar' ? a : e}: ${v.trim()}` : '';
     const contacts = [
       { icon: ICONS.email, val: els.email.value.trim() },
       { icon: ICONS.phone, val: els.phone.value.trim() },
       { icon: ICONS.location, val: els.location.value.trim() },
-      { icon: ICONS.link, val: els.website.value.trim() }
+      { icon: ICONS.link, val: cleanUrl(els.website.value) },
+      { icon: ICONS.link, val: cleanUrl(els.website2.value) },
+      { icon: '', val: lbl('تاريخ الميلاد','Born', els.birthDate.value) },
+      { icon: '', val: lbl('الجنسية','Nationality', els.nationality.value) },
+      { icon: '', val: lbl('رخصة القيادة','License', els.license.value) }
     ].filter(c => c.val);
 
     const contactHtml = contacts.map(c => `<span>${c.icon}<bdi>${esc(c.val)}</bdi></span>`).join('');
@@ -2372,6 +2443,7 @@
         `).join('')}</div>`
       : '';
 
+    const customHtml = customs.filter(x => (x.title || x.body || '').trim()).map(x => `<div class="cv-section"><h2>${esc(x.title)}</h2><div class="cv-item-desc">${esc(x.body)}</div></div>`).join('');
     const skillArr = els.skills.value.split(',').map(s => s.trim()).filter(Boolean);
     const skillsHtml = skillArr.length
       ? `<div class="cv-section"><h2>${labels.skills}</h2><ul class="cv-skills-list">${skillArr.map(s => `<li><span dir="auto">${esc(s)}</span></li>`).join('')}</ul></div>`
@@ -2398,10 +2470,13 @@
     const textDir = lang === 'ar' ? 'rtl' : 'ltr';
     const nameBlockModern = `<div class="cv-name-wrap" dir="${textDir}"><div class="cv-name">${name}</div>${role ? `<div class="cv-role">${role}</div>` : ''}</div>`;
     const rawSite = (els.website.value || '').trim();
-    const qrUrl = rawSite ? (rawSite.startsWith('http') ? rawSite : 'https://' + rawSite) : '';
-    const qrHtml = (showQr && qrUrl)
-      ? `<div class="cv-qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=132x132&margin=2&data=${encodeURIComponent(qrUrl)}" alt="QR"><span>${lang === 'ar' ? 'امسح للرابط' : 'Scan Link'}</span></div>`
+    const qrUrl = rawSite ? 'https://' + cleanUrl(rawSite) : '';
+    const isSampleSite = [SAMPLES.ar.website, SAMPLES.en.website].includes(rawSite);
+    const qrBoxHtml = (showQr && qrUrl && !isSampleSite)
+      ? `<div class="cv-qr-box"><img src="${makeQr(qrUrl)}" alt="QR"><span>${lang === 'ar' ? 'امسح للرابط' : 'Scan Link'}</span></div>`
       : '';
+    const qrHtml = qrPos === 'contact' ? qrBoxHtml : '';
+    const qrFloat = (qrPos !== 'contact' && qrBoxHtml) ? `<div class="cv-qr-float qr-${qrPos}">${qrBoxHtml}</div>` : '';
     const nameBlockTop = `<div class="cv-name-wrap" dir="${textDir}"><div class="cv-name">${name}</div>${role ? `<div class="cv-role">${role}</div>` : ''}${contactHtml ? `<div class="cv-contact">${contactHtml}</div>` : ''}${qrHtml}</div>`;
 
     const buildHead = (innerName) => {
@@ -2425,6 +2500,7 @@
           ${summaryHtml}
           ${eduFirst ? eduHtml + expHtml : expHtml + eduHtml}
           ${coursesHtml}
+          ${customHtml}
         </div>
       `;
     } else {
@@ -2438,10 +2514,11 @@
         ${coursesHtml}
         ${skillsHtml}
         ${langsHtml}
+        ${customHtml}
       `;
     }
 
-    els.cvPaper.insertAdjacentHTML('beforeend', '<div class="cv-frame-overlay" aria-hidden="true"></div>');
+    els.cvPaper.insertAdjacentHTML('beforeend', qrFloat + '<div class="cv-frame-overlay" aria-hidden="true"></div>');
     updatePageFit();
     const tapPreset = els.cvPaper.querySelector('[data-tap-upload]');
     if (tapPreset) tapPreset.addEventListener('click', () => els.photoInput.click());
@@ -2679,7 +2756,7 @@
     else window.print();
   });
 
-  ['fullName','jobTitle','email','phone','location','website','summary','skills','languages'].forEach(k => {
+  ['fullName','jobTitle','email','phone','location','website','summary','skills','languages','birthDate','nationality','license','website2'].forEach(k => {
     els[k].addEventListener('input', () => {
       isDemoData = false;
       save(); renderPreview();
@@ -2721,14 +2798,15 @@
     clearTimeout(clearTimer);
     els.clearAllBtn.textContent = 'CV جديد';
     isDemoData = false;
-    ['fullName','jobTitle','email','phone','location','website','summary','skills','languages'].forEach(k => els[k].value = '');
+    ['fullName','jobTitle','email','phone','location','website','summary','skills','languages','birthDate','nationality','license','website2'].forEach(k => els[k].value = '');
+    customs = []; renderCustoms();
     experiences = [{ title: '', company: '', date: '', desc: '' }];
     educations = [{ degree: '', school: '', date: '' }];
     courses = [];
     photoDataUrl = '';
     els.photoInput.value = '';
     syncPhotoUI();
-    save(); setTab('design'); renderEditors(); renderPreview();
+    save(); setTab('basics'); renderEditors(); renderPreview();
     showToast('تم تفريغ الحقول — جاهز تكتب سيرتك الجديدة');
   });
 
@@ -2870,6 +2948,7 @@
           document.querySelectorAll('.dot[data-color]').forEach(d => d.classList.toggle('active', d.dataset.color.toLowerCase() === accent.toLowerCase()));
           document.querySelectorAll('.tpl-btn[data-tpl]').forEach(b => b.classList.toggle('active', b.dataset.tpl === currentTpl));
           if (showQrChk) showQrChk.checked = showQr;
+          document.getElementById('qrPosSelect').value = qrPos;
           syncFrameButtons();
           syncOrderBtn();
           renderEditors();
@@ -2884,6 +2963,73 @@
     });
   }
 
+  document.getElementById('exportDocBtn').addEventListener('click', () => {
+    const v = id => esc(els[id].value.trim());
+    const nl = t => esc(t).replace(/\n/g, '<br>');
+    const h = t => `<h2 style="color:${accent};border-bottom:1px solid ${accent};font-size:14pt">${t}</h2>`;
+    const ar = lang === 'ar';
+    let html = `<h1>${v('fullName')}</h1><p><b>${v('jobTitle')}</b></p><p>${[v('email'), v('phone'), v('location'), v('website'), v('website2'), v('birthDate'), v('nationality'), v('license')].filter(Boolean).join(' | ')}</p>`;
+    if (els.summary.value.trim()) html += h(ar ? 'النبذة المهنية' : 'Summary') + `<p>${nl(els.summary.value)}</p>`;
+    const sec = (t, arr, f) => { const a = arr.filter(f); return a.length ? h(t) + a.map(x => `<p><b>${esc(x.title || x.degree || '')}</b> — ${esc(x.company || x.school || x.issuer || '')} <i>${esc(x.date || '')}</i><br>${nl(x.desc || '')}</p>`).join('') : ''; };
+    const E = sec(ar ? 'الخبرات' : 'Experience', experiences, x => (x.title || x.company || x.desc || '').trim());
+    const D = sec(ar ? 'التعليم' : 'Education', educations, x => (x.degree || x.school || '').trim());
+    html += eduFirst ? D + E : E + D;
+    html += sec(ar ? 'الدورات' : 'Courses', courses, x => (x.title || x.issuer || '').trim());
+    if (els.skills.value.trim()) html += h(ar ? 'المهارات' : 'Skills') + `<p>${v('skills')}</p>`;
+    if (els.languages.value.trim()) html += h(ar ? 'اللغات' : 'Languages') + `<p>${v('languages')}</p>`;
+    customs.forEach(x => { if ((x.title || x.body || '').trim()) html += h(esc(x.title)) + `<p>${nl(x.body)}</p>`; });
+    const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body dir="${ar ? 'rtl' : 'ltr'}" style="font-family:Arial;font-size:11pt">${html}</body></html>`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + doc], { type: 'application/msword' }));
+    a.download = 'FirstCV.doc'; document.body.appendChild(a); a.click(); a.remove();
+    showToast(ar ? 'تم تصدير ملف Word' : 'Word file exported');
+  });
+
+  els.addCustomBtn = document.getElementById('addCustomBtn');
+  els.addCustomBtn.addEventListener('click', () => { customs.push({ title: '', body: '' }); save(); renderCustoms(); });
+
+  const transferBox = document.getElementById('transferBox');
+  async function packData() {
+    save();
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    delete raw.photoDataUrl;
+    let bytes = new TextEncoder().encode(JSON.stringify(raw));
+    let tag = 'P';
+    if (window.CompressionStream) {
+      bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+      tag = 'Z';
+    }
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return 'FCV1' + tag + btoa(bin);
+  }
+  async function unpackData(code) {
+    code = code.trim();
+    if (code.slice(0, 4) !== 'FCV1') throw new Error('bad');
+    let bytes = Uint8Array.from(atob(code.slice(5)), c => c.charCodeAt(0));
+    if (code[4] === 'Z') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  document.getElementById('packBtn').addEventListener('click', async () => {
+    try {
+      transferBox.value = await packData();
+      try { await navigator.clipboard.writeText(transferBox.value); showToast('تم نسخ كود النقل — الصقه بالجهاز الثاني (الصورة ما تنتقل)'); }
+      catch (e) { transferBox.select(); showToast('انسخ الكود من الخانة يدوياً'); }
+    } catch (e) { showToast('تعذر إنشاء الكود'); }
+  });
+  document.getElementById('unpackBtn').addEventListener('click', async () => {
+    try {
+      const parsed = await unpackData(transferBox.value);
+      const cur = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      parsed.photoDataUrl = cur.photoDataUrl || '';
+      const dt = new DataTransfer();
+      dt.items.add(new File([JSON.stringify(parsed)], 'transfer.json', { type: 'application/json' }));
+      importJsonInput.files = dt.files;
+      importJsonInput.dispatchEvent(new Event('change'));
+      transferBox.value = '';
+    } catch (e) { showToast('الكود غير صالح — انسخه كامل من الجهاز الأول'); }
+  });
+
   window.addEventListener('resize', updatePageFit);
 
 
@@ -2892,9 +3038,14 @@
     showQrChk.checked = showQr;
     showQrChk.addEventListener('change', () => {
       showQr = showQrChk.checked;
+      if (showQr && [SAMPLES.ar.website, SAMPLES.en.website].includes(els.website.value.trim())) showToast('اكتب رابطك الحقيقي أولاً حتى يظهر الباركود');
       save(); renderPreview();
     });
   }
+
+  const qrPosSelect = document.getElementById('qrPosSelect');
+  qrPosSelect.value = qrPos;
+  qrPosSelect.addEventListener('change', () => { qrPos = qrPosSelect.value; save(); renderPreview(); });
 
   function buildCoverMessage() {
     const nm = (els.fullName.value || '').trim() || (lang === 'ar' ? 'الاسم الكامل' : 'Full Name');
